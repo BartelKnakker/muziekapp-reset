@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://jepmdjuelftgfgkjiqoa.supabase.co; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#0B0B0F" />
+    <title>Nieuw wachtwoord · Muziekapp</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="reset.js"></script>
+  </head>
+  <body>
+    <main class="card">
+      <header class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v11.5a3 3 0 1 1-2-2.83V7.06l-8 1.67v9.77z"/></svg>
+        </span>
+        <span class="app-name">Muziekapp</span>
+      </header>
+
+      <!-- Shown while JavaScript starts; also the fallback when JS is disabled. -->
+      <section id="view-loading">
+        <h1>Nieuw wachtwoord</h1>
+        <p class="muted">Bezig met laden…</p>
+        <noscript><p class="message error">Zet JavaScript aan om je wachtwoord te wijzigen.</p></noscript>
+      </section>
+
+      <section id="view-error" hidden>
+        <h1>Nieuw wachtwoord</h1>
+        <p class="message error" role="alert" id="error-text"></p>
+      </section>
+
+      <section id="view-form" hidden>
+        <h1>Nieuw wachtwoord</h1>
+        <p class="muted" id="account-email"></p>
+        <form id="reset-form" novalidate>
+          <p class="message error" role="alert" id="form-error" hidden></p>
+          <!-- Lets password managers store the new password under the right account. -->
+          <input id="username" name="username" type="email" autocomplete="username" readonly hidden />
+
+          <label for="password">Nieuw wachtwoord</label>
+          <div class="field">
+            <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required />
+            <button type="button" class="toggle" data-target="password" aria-label="Wachtwoord tonen">Toon</button>
+          </div>
+          <p class="hint" id="password-hint">Minimaal 8 tekens.</p>
+
+          <label for="confirmation">Herhaal nieuw wachtwoord</label>
+          <div class="field">
+            <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" aria-describedby="confirmation-error" required />
+            <button type="button" class="toggle" data-target="confirmation" aria-label="Wachtwoord tonen">Toon</button>
+          </div>
+          <p class="field-error" id="confirmation-error" hidden></p>
+
+          <button type="submit" class="primary" id="submit">Wachtwoord opslaan</button>
+        </form>
+        <a class="secondary" id="open-app" href="#" hidden>Liever in de app? Open Muziekapp</a>
+      </section>
+
+      <section id="view-done" hidden>
+        <h1>Wachtwoord gewijzigd</h1>
+        <p class="message success" role="status">
+          Je nieuwe wachtwoord is opgeslagen. Log in de app in met je e-mailadres en je nieuwe wachtwoord.
+        </p>
+        <a class="primary" id="open-app-done" href="#" hidden>Open Muziekapp</a>
+      </section>
+    </main>
+  </body>
+</html>
